@@ -18,7 +18,7 @@ Ingest → Transcribe → Highlight detection → [per clip] Reframe + poster �
 | Tenancy | Workspaces with `owner`/`admin`/`member` roles. A personal workspace is created on first request. Every query is scoped through `get_scoped()`. |
 | Queue | Celery + Redis (Upstash), with separate `gpu`, `cpu`, `render`, `interactive` and `default` queues. |
 | Storage | Cloudflare R2 through the S3 API. |
-| LLM | [Vercel AI Gateway](https://vercel.com/ai-gateway) through LangChain `init_chat_model` (`AI_GATEWAY_API_KEY`). Default `gateway:anthropic/claude-haiku-5.5` with fallback `gateway:deepseek/deepseek-v4-flash`. `opencode:<model-id>` and any `init_chat_model` provider still work. With no model configured, a deterministic heuristic scorer is used. |
+| LLM | [Vercel AI Gateway](https://vercel.com/ai-gateway) through LangChain `init_chat_model` (`AI_GATEWAY_API_KEY`). Default `gateway:minimax/minimax-m3.1-flash` with fallback `gateway:tencent/hy4-flash`. `opencode:<model-id>` and any `init_chat_model` provider still work. With no model configured, a deterministic heuristic scorer is used. |
 | Media | ffmpeg/ffprobe, yt-dlp. Speech-to-text through the Vercel AI Gateway, with Moondream Parakeet Redux as the local fallback (installed by `uv sync`, no extra needed). |
 | Rendering | [Remotion](https://www.remotion.dev) via the shared composition in [`packages/video`](../../packages/video): it draws the 9:16 crop or wide layout and the captions. The web editor previews the same composition with the same props, so the preview matches the render. ffmpeg then normalizes loudness (video stream copied) and grabs the thumbnail. `RENDERER=ffmpeg` switches back to the filter-graph renderer with ASS captions. |
 

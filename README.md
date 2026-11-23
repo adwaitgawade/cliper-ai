@@ -145,7 +145,7 @@ database row points to any more. Details are in [`apps/server/README.md`](apps/s
 | **Video rendering** | [Remotion](https://www.remotion.dev) 4 (`@remotion/player`, `@remotion/renderer`, Google Fonts) · ffmpeg |
 | **API** | FastAPI · Pydantic Settings · SQLAlchemy 2 (async) + Alembic · structlog |
 | **Workers** | Celery with separate `gpu` / `cpu` / `render` / `interactive` / `default` queues · Redis (Upstash) for the broker, render slots and progress pub/sub |
-| **AI** | LangChain (`init_chat_model`) through the Vercel AI Gateway: `anthropic/claude-haiku-5.5` with a `deepseek/deepseek-v4-flash` fallback, or a deterministic heuristic scorer when no model is set |
+| **AI** | LangChain (`init_chat_model`) through the Vercel AI Gateway: `minimax/minimax-m3.1-flash` with a `tencent/hy4-flash` fallback, or a deterministic heuristic scorer when no model is set |
 | **Speech-to-text** | Vercel AI Gateway (`elevenlabs/scribe-v2`) · Moondream Parakeet Redux (local fallback) |
 | **Auth & DB** | Supabase Auth (email + password, JWKS verification) · Supabase Postgres (private `app` schema, RLS) |
 | **Storage** | Cloudflare R2 (S3 API) |
