@@ -14,7 +14,7 @@
     "@mediabunny/mp3-encoder": "^1.61.3",
     "gifenc": "^1.0.3",
     "mediabunny": "^1.61.3",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
